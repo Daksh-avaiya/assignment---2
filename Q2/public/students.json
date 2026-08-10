@@ -1,0 +1,10 @@
+[
+  { "id": 101, "firstname": "Aarav", "lastname": "Patel", "semester": 3, "div": "A", "gender": "Male" },
+  { "id": 102, "firstname": "Neha", "lastname": "Sharma", "semester": 3, "div": "B", "gender": "Female" },
+  { "id": 103, "firstname": "Rohan", "lastname": "Gupta", "semester": 5, "div": "A", "gender": "Male" },
+  { "id": 104, "firstname": "Priya", "lastname": "Singh", "semester": 5, "div": "C", "gender": "Female" },
+  { "id": 105, "firstname": "Amit", "lastname": "Kumar", "semester": 7, "div": "B", "gender": "Male" },
+  { "id": 106, "firstname": "Ananya", "lastname": "Desai", "semester": 3, "div": "A", "gender": "Female" },
+  { "id": 107, "firstname": "Vikram", "lastname": "Joshi", "semester": 5, "div": "B", "gender": "Male" },
+  { "id": 108, "firstname": "Kavya", "lastname": "Mehta", "semester": 7, "div": "A", "gender": "Female" }
+]
