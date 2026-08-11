@@ -1,5 +1,5 @@
 import React from 'react';
-import { Routes, Route, NavLink, Navigate } from 'react-router-dom';
+import { Routes, Route, Link } from 'react-router-dom';
 
 import FunctionComponent from './components/FunctionComponent';
 import ConditionalListNested from './components/ConditionalListNested';
@@ -13,47 +13,28 @@ import StudentList from './components/StudentList';
 
 const App = () => {
   return (
-    <div className="app-container">
-      <aside className="sidebar">
-        <h2>React Tasks</h2>
-        
-        <nav className="d-flex flex-column gap-1">
-          <a href="/q1.html" className="nav-link">
-            Q1. CDN Approach
-          </a>
-          <NavLink to="/q2-1" className={({isActive}) => `nav-link ${isActive ? 'active' : ''}`}>
-            1. Function Component
-          </NavLink>
-          <NavLink to="/q2-2" className={({isActive}) => `nav-link ${isActive ? 'active' : ''}`}>
-            2. Conditional & Nested
-          </NavLink>
-          <NavLink to="/q2-3" className={({isActive}) => `nav-link ${isActive ? 'active' : ''}`}>
-            3. Counter App
-          </NavLink>
-          <NavLink to="/q2-4" className={({isActive}) => `nav-link ${isActive ? 'active' : ''}`}>
-            4. useState & useRef
-          </NavLink>
-          <NavLink to="/q2-5" className={({isActive}) => `nav-link ${isActive ? 'active' : ''}`}>
-            5. Digital Clock
-          </NavLink>
-          <NavLink to="/q2-6" className={({isActive}) => `nav-link ${isActive ? 'active' : ''}`}>
-            6. Manual Validation
-          </NavLink>
-          <NavLink to="/q2-7" className={({isActive}) => `nav-link ${isActive ? 'active' : ''}`}>
-            7. 3rd Party Validation
-          </NavLink>
-          <NavLink to="/q2-8" className={({isActive}) => `nav-link ${isActive ? 'active' : ''}`}>
-            8. Fetch Employees
-          </NavLink>
-          <NavLink to="/q2-9" className={({isActive}) => `nav-link ${isActive ? 'active' : ''}`}>
-            9. Student Directory
-          </NavLink>
-        </nav>
-      </aside>
+    <div className="container mt-4">
+      <h1 className="text-center mb-4">React Assignment Q2</h1>
+      
+      {/* Bootstrap Navigation */}
+      <nav className="mb-4 p-3 bg-light border rounded">
+        <ul className="nav nav-pills flex-column flex-sm-row gap-2">
+          <li className="nav-item"><Link className="nav-link bg-white border" to="/q2-1">1. Function Component</Link></li>
+          <li className="nav-item"><Link className="nav-link bg-white border" to="/q2-2">2. Conditional & Nested</Link></li>
+          <li className="nav-item"><Link className="nav-link bg-white border" to="/q2-3">3. Counter</Link></li>
+          <li className="nav-item"><Link className="nav-link bg-white border" to="/q2-4">4. useState & useRef</Link></li>
+          <li className="nav-item"><Link className="nav-link bg-white border" to="/q2-5">5. Digital Clock</Link></li>
+          <li className="nav-item"><Link className="nav-link bg-white border" to="/q2-6">6. Manual Validation</Link></li>
+          <li className="nav-item"><Link className="nav-link bg-white border" to="/q2-7">7. 3rd Party Validation</Link></li>
+          <li className="nav-item"><Link className="nav-link bg-white border" to="/q2-8">8. Fetch Employees</Link></li>
+          <li className="nav-item"><Link className="nav-link bg-white border" to="/q2-9">9. Student Directory</Link></li>
+        </ul>
+      </nav>
 
-      <main className="main-content">
+      {/* Routes */}
+      <div className="card p-4 shadow-sm">
         <Routes>
-          <Route path="/" element={<Navigate to="/q2-1" replace />} />
+          <Route path="/" element={<h4>Please select a component from above.</h4>} />
           <Route path="/q2-1" element={<FunctionComponent />} />
           <Route path="/q2-2" element={<ConditionalListNested />} />
           <Route path="/q2-3" element={<Counter />} />
@@ -64,7 +45,7 @@ const App = () => {
           <Route path="/q2-8" element={<EmployeeTable />} />
           <Route path="/q2-9" element={<StudentList />} />
         </Routes>
-      </main>
+      </div>
     </div>
   );
 };

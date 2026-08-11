@@ -13,39 +13,25 @@ const UseStateRef = () => {
   const handleTextChange = (e) => {
     setText(e.target.value);
     renderRef.current = renderRef.current + 1;
-    // We update state just to trigger a re-render for demonstration
     setRenderCount(renderRef.current);
   };
 
   return (
-    <div className="premium-card">
-      <h2 className="mb-4">4. useState & useRef</h2>
-      
-      <div className="mb-4">
+    <div>
+      <h2>4. useState & useRef</h2>
+      <div className="my-3">
         <input 
           ref={inputRef}
           type="text" 
           value={text}
           onChange={handleTextChange}
-          className="form-control-custom"
+          className="form-control"
           placeholder="Type something..."
         />
       </div>
-
-      <div className="d-flex justify-content-between align-items-center mb-4">
-        <div>
-          <p className="mb-1 text-muted">Current Value:</p>
-          <h5>{text || 'Empty'}</h5>
-        </div>
-        <div className="text-end">
-          <p className="mb-1 text-muted">Render Count (useRef):</p>
-          <h5>{renderCount}</h5>
-        </div>
-      </div>
-
-      <button className="btn-premium w-100" onClick={handleFocus}>
-        Focus Input using useRef
-      </button>
+      <p>Current Value: <strong>{text || 'Empty'}</strong></p>
+      <p>Render Count (tracked with useRef): <strong>{renderCount}</strong></p>
+      <button className="btn btn-primary" onClick={handleFocus}>Focus Input using useRef</button>
     </div>
   );
 };

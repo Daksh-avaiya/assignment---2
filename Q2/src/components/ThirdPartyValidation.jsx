@@ -2,42 +2,28 @@ import React from 'react';
 import { useForm } from 'react-hook-form';
 
 const ThirdPartyValidation = () => {
-  const { register, handleSubmit, formState: { errors }, reset } = useForm({
-    mode: 'onChange' // Live validation
-  });
+  const { register, handleSubmit, formState: { errors }, reset } = useForm({ mode: 'onChange' });
 
   const onSubmit = (data) => {
-    alert(`Form submitted successfully with: ${JSON.stringify(data)}`);
+    alert(`Form submitted with: ${JSON.stringify(data)}`);
     reset();
   };
 
   return (
-    <div className="premium-card">
-      <h2 className="mb-4">7. 3rd Party Validation (React Hook Form)</h2>
-      
-      <form onSubmit={handleSubmit(onSubmit)}>
+    <div>
+      <h2>7. 3rd Party Validation (React Hook Form)</h2>
+      <form onSubmit={handleSubmit(onSubmit)} className="mt-4">
         <div className="mb-3">
-          <label className="form-label text-muted">Full Name</label>
-          <input 
-            {...register('fullName', { required: 'Full Name is required', minLength: { value: 4, message: 'Minimum length is 4' } })}
-            className={`form-control-custom ${errors.fullName ? 'border-danger' : ''}`}
-            placeholder="John Doe"
-          />
-          {errors.fullName && <span className="error-text">{errors.fullName.message}</span>}
+          <label className="form-label">Full Name</label>
+          <input {...register('fullName', { required: 'Required', minLength: { value: 4, message: 'Min length 4' } })} className="form-control" />
+          {errors.fullName && <div className="text-danger mt-1">{errors.fullName.message}</div>}
         </div>
-
         <div className="mb-3">
-          <label className="form-label text-muted">Age</label>
-          <input 
-            type="number"
-            {...register('age', { required: 'Age is required', min: { value: 18, message: 'Must be at least 18' } })}
-            className={`form-control-custom ${errors.age ? 'border-danger' : ''}`}
-            placeholder="25"
-          />
-          {errors.age && <span className="error-text">{errors.age.message}</span>}
+          <label className="form-label">Age</label>
+          <input type="number" {...register('age', { required: 'Required', min: { value: 18, message: 'Must be 18+' } })} className="form-control" />
+          {errors.age && <div className="text-danger mt-1">{errors.age.message}</div>}
         </div>
-
-        <button type="submit" className="btn-premium w-100">Register</button>
+        <button type="submit" className="btn btn-primary">Submit</button>
       </form>
     </div>
   );

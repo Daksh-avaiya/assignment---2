@@ -4,23 +4,13 @@ const Counter = () => {
   const [count, setCount] = useState(0);
 
   return (
-    <div className="premium-card text-center">
-      <h2 className="mb-4">3. Counter Application</h2>
-      
-      <div className="display-1 fw-bold mb-4" style={{ color: 'var(--primary-color)' }}>
-        {count}
-      </div>
-      
-      <div className="d-flex justify-content-center gap-3">
-        <button className="btn-outline" onClick={() => setCount(prev => prev - 1)}>
-          Decrement
-        </button>
-        <button className="btn-outline" onClick={() => setCount(0)}>
-          Reset
-        </button>
-        <button className="btn-premium" onClick={() => setCount(prev => prev + 1)}>
-          Increment
-        </button>
+    <div className="text-center">
+      <h2>3. Counter Application</h2>
+      <h1 className="display-4 my-4">{count}</h1>
+      <div className="d-flex justify-content-center gap-2">
+        <button className="btn btn-danger" onClick={() => setCount(count - 1)}>Decrement</button>
+        <button className="btn btn-secondary" onClick={() => setCount(0)}>Reset</button>
+        <button className="btn btn-success" onClick={() => setCount(count + 1)}>Increment</button>
       </div>
     </div>
   );

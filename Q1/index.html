@@ -7,49 +7,18 @@
     <!-- React via CDN -->
     <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
     <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
-    <!-- Babel for JSX compilation in browser -->
+    <!-- Babel for JSX compilation -->
     <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
     <style>
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #0f172a;
-            color: #f8fafc;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-        }
-        .container {
-            background: #1e293b;
-            padding: 30px;
-            border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            text-align: center;
-            border: 1px solid rgba(255,255,255,0.05);
-            max-width: 600px;
-        }
-        h1 {
-            color: #f8fafc;
-        }
-        .component-box {
-            background: rgba(255,255,255,0.02);
+            font-family: Arial, sans-serif;
             padding: 20px;
-            margin: 15px 0;
-            border-radius: 8px;
-            border-left: 5px solid #4f46e5;
-            border: 1px solid rgba(255,255,255,0.05);
-            border-left-width: 5px;
         }
-        .btn-back {
-            display: inline-block;
-            margin-top: 20px;
-            padding: 10px 20px;
-            background: linear-gradient(135deg, #4f46e5, #8b5cf6);
-            color: white;
-            text-decoration: none;
-            border-radius: 8px;
-            font-weight: bold;
+        .box {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
         }
     </style>
 </head>
@@ -60,9 +29,9 @@
         // Component 1
         const WelcomeMessage = () => {
             return (
-                <div className="component-box">
-                    <h2>Hello from Component 1! 👋</h2>
-                    <p>This is a functional component rendered using the CDN approach.</p>
+                <div className="box">
+                    <h2>Component 1</h2>
+                    <p>Hello! This is a simple React component.</p>
                 </div>
             );
         };
@@ -70,9 +39,9 @@
         // Component 2
         const InfoCard = () => {
             return (
-                <div className="component-box" style={{ borderLeftColor: '#ec4899' }}>
-                    <h2>Component 2 Information 🚀</h2>
-                    <p>React and ReactDOM are loaded via unpkg, and Babel compiles the JSX on the fly.</p>
+                <div className="box">
+                    <h2>Component 2</h2>
+                    <p>This is rendered using React via CDN links.</p>
                 </div>
             );
         };
@@ -80,11 +49,10 @@
         // Main App
         const App = () => {
             return (
-                <div className="container">
-                    <h1>Q1: React Components via CDN</h1>
+                <div>
+                    <h1>Q1: React Components (CDN Approach)</h1>
                     <WelcomeMessage />
                     <InfoCard />
-                    <a href="/" className="btn-back">Back to Main App</a>
                 </div>
             );
         };
